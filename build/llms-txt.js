@@ -23,7 +23,12 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { PROJECTS } from '../src/data/projects.js';
+
+/* public/ resolved from this file rather than from process.cwd(), so the
+   README drift check works from any directory, same as the build. */
+const PUBLIC = fileURLToPath(new URL('../public/', import.meta.url));
 
 const SITE = 'https://royeyal.com/';
 
@@ -100,9 +105,61 @@ function blocks(html, opener) {
   return parts;
 }
 
+/* The standalone pages in public/ (cv, accessibility, privacy) are
+   listed with their own <title> and meta description, read from the
+   files themselves. Those two tags are what a search result shows for
+   each page, so they are already written as one-line summaries, and
+   reading them here means a reworded page cannot leave a stale line
+   behind in llms.txt. The canonical URL comes from the same file for
+   the same reason: /cv, not /cv.html, is the address the page claims.
+
+   Asserts like everything else: these files are prettier-ignored and
+   hand-edited, so a dropped tag is a real possibility. */
+function page(file) {
+  const html = readFileSync(resolve(PUBLIC, file), 'utf8');
+  return {
+    title: one(html, /<title>([\s\S]*?)<\/title>/, `${file} <title>`),
+    url: one(
+      html,
+      /<link\s+rel="canonical"\s+href="([^"]+)"/,
+      `${file} link[rel=canonical]`
+    ),
+    description: one(
+      html,
+      /<meta\s+name="description"\s+content="([\s\S]*?)"/,
+      `${file} meta[name=description]`
+    ),
+  };
+}
+
+/* The skills list from the Person JSON-LD in index.html. It is the one
+   place the page states its skills as a flat list rather than spread
+   through prose and chips, which is the shape an agent matching a
+   candidate against a brief actually wants. Parsed as JSON rather than
+   matched with a regex: the block is real JSON, and JSON.parse fails
+   loudly on exactly the edits that would make a regex quietly wrong.
+   Its own comment in index.html already requires every value in it to
+   be stated in the visible page, so this adds nothing the page does not
+   say. */
+function skills(html) {
+  const raw = one(
+    html,
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
+    'JSON-LD <script>'
+  );
+  const person = JSON.parse(raw)['@graph']?.find(
+    (n) => n['@type'] === 'Person'
+  );
+  const list = person?.hasOccupation?.skills;
+  if (!list)
+    throw new Error('llms.txt: no Person.hasOccupation.skills in the JSON-LD');
+  return list;
+}
+
 /* Exported so the guard rails above can actually be exercised — see the
    drift check in the repo README. Takes the HTML, returns the Markdown;
-   no filesystem, no Vite. */
+   no Vite. The only files it reads are the three standalone pages in
+   public/, via page() above. */
 export function renderMarkdown(html) {
   const title = one(html, /<title>([\s\S]*?)<\/title>/, '<title>');
   const description = one(
@@ -178,12 +235,23 @@ export function renderMarkdown(html) {
     'GitHub URL'
   );
 
+  const cv = page('cv.html');
+  if (cv.url !== CV)
+    throw new Error(`llms.txt: cv.html canonical is ${cv.url}, expected ${CV}`);
+  /* Accessibility and privacy go under "## Optional" at the end. In the
+     llms.txt proposal that heading marks links an agent may skip when
+     it is short on context: both pages are about the site, not about
+     Roy, so nobody sizing up a candidate needs them first. */
+  const optional = [page('accessibility.html'), page('privacy.html')];
+
   const out = [];
   out.push(`# ${title}`, '');
   out.push(`> ${description}`, '');
   out.push(heroSub, '');
-  out.push(`Canonical page: ${SITE}`, '');
-  out.push(`Printable one-page CV: ${CV}`, '');
+  out.push(`- Canonical page: ${SITE}`);
+  out.push(`- [${cv.title}](${cv.url}): ${cv.description}`);
+  out.push(`- Skills: ${skills(html)}`);
+  out.push('');
 
   out.push('## About', '');
   for (const p of aboutText) out.push(p, '');
@@ -207,6 +275,11 @@ export function renderMarkdown(html) {
   out.push(`- Email: ${email}`);
   out.push(`- LinkedIn: ${linkedin}`);
   out.push(`- GitHub: ${github}`);
+  out.push('');
+
+  out.push('## Optional', '');
+  for (const p of optional)
+    out.push(`- [${p.title}](${p.url}): ${p.description}`);
   out.push('');
 
   return out.join('\n');
