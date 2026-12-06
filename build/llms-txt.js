@@ -43,6 +43,24 @@ const SITE = 'https://royeyal.com/';
    the site that is not reachable by following a link from the root. */
 const CV = 'https://royeyal.com/cv';
 
+/* Cloudflare's Search for Agents endpoint (zone Overview -> Quick
+   Actions, switched on 2026-12-06). Cloudflare answers it at the edge
+   from an AI Search index of the four pages — nothing in this repo
+   serves it, and the agent:* meta tags that advertise it are injected
+   into the HTML by Cloudflare too, so there is nothing in index.html to
+   derive it from. A constant, like SITE and CV.
+
+   Listed here because an agent that has only fetched llms.txt would
+   otherwise never see those meta tags. If the feature is ever switched
+   off, remove this line in the same breath: the path then falls through
+   to the asset server and returns the 404 page, and a dead link in the
+   one file written for agents is worse than no link.
+
+   Note the default match threshold (0.4) drops short questions such as
+   "What does Roy do?" with no results; keyword queries work. That is a
+   setting on the AI Search instance, not something to fix here. */
+const SEARCH = 'https://royeyal.com/.well-known/search?q={query}';
+
 /* Only the entities index.html actually uses, plus the numeric form.
    Deliberately not a full table: an unknown entity should look wrong in
    review rather than be silently half-decoded. */
@@ -251,6 +269,9 @@ export function renderMarkdown(html) {
   out.push(`- Canonical page: ${SITE}`);
   out.push(`- [${cv.title}](${cv.url}): ${cv.description}`);
   out.push(`- Skills: ${skills(html)}`);
+  out.push(
+    `- Search this site: GET ${SEARCH} — returns matching passages as Markdown`
+  );
   out.push('');
 
   out.push('## About', '');
