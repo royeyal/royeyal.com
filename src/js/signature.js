@@ -27,8 +27,8 @@ export const LOGO = String.raw`
 
 export const HELLO = [
   'Marketing Web Developer — design, code, marketing, AI.',
-  'Hand-written HTML, CSS and JavaScript. No page builder, no',
-  'framework, no component library.',
+  'Plain HTML, CSS and JavaScript. No framework, no component',
+  'library.',
   '',
   'If you got here by reading the source, we would probably get on.',
   '',

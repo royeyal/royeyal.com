@@ -3,6 +3,9 @@
 Voice: **first person** (decided). The live site currently uses **Option A**.
 These are alternates to swap in if a different angle feels more "you".
 
+Any option has to pass the Content rules in `AGENTS.md` before it goes
+live.
+
 ---
 
 ## Hero headline + subline
@@ -11,9 +14,11 @@ These are alternates to swap in if a different angle feels more "you".
 
 > **I close the gap between design and production.**
 >
-> Design systems that speak both Figma and SCSS. Marketing sites hand-built
-> for speed. AI workflows that turn briefs into shipped pages. Currently
-> engineering the marketing web at Lusha.
+> I design and build marketing websites, from Figma to production. I also
+> build the parts that keep a site consistent as it grows: design tokens,
+> reusable components and pages in more than one language. I work closely
+> with designers and marketers, and use AI tools where they save time.
+> Marketing Web Developer at Lusha.
 
 Angle: the one-person pipeline. Strongest match for the "bridges dev, Figma,
 marketing, AI, UX" positioning.
@@ -34,17 +39,18 @@ front and center.
 > **I build the systems that ship marketing sites faster.**
 >
 > Token-based design systems, reusable component libraries, and Claude-powered
-> automation that took landing pages from hours to minutes at Lusha.
+> automation for landing pages at Lusha.
 
-Angle: outcomes and leverage. Most "hire me for impact" — leads with the AI
-automation win, best for a future employer scanning quickly.
+Angle: leverage. Most "hire me for impact" — leads with the AI automation,
+best for a future employer scanning quickly. (It used to quote time saved;
+the Content rules rule that out.)
 
 ### Option D — The craftsman (quietest, most Apple)
 
 > **Marketing sites, engineered.**
 >
-> No page builders, no handoff friction. A decade of production code for
-> Elementor, Wix, and Lusha — from design token to deploy.
+> No handoff friction. A decade of production code for Elementor, Wix, and
+> Lusha — from design token to deploy.
 
 Angle: minimal confidence. Pairs best with a very visual site.
 

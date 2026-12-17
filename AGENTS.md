@@ -7,7 +7,7 @@ say up front.
 
 ## Shape of the thing
 
-A hand-written static site. One page (`index.html`), plain CSS in
+A static site. One page (`index.html`), plain CSS in
 `src/styles/`, plain ES modules in `src/js/`, Vite for the build,
 Cloudflare Workers for hosting. No framework, no CMS, no TypeScript, no
 test runner. Four Vite plugins in `build/`: three do the generation
@@ -35,6 +35,28 @@ Edit these, not their output:
 | `dist/llms.txt`                 | `index.html` + `src/data/projects.js` | `build/llms-txt.js`                                      |
 
 Everything else on the page is written where you see it.
+
+## Content rules
+
+- No metrics or results: no numbers, percentages or time saved.
+- No teammate names. Freelance client names are fine.
+- Describe Lusha work only by what's publicly visible. No internal systems, tools, processes or security details.
+- Don't describe code as hand-written, and don't say "no page builders".
+- Job titles: Lusha – Marketing Web Developer; Wix – Design Engineer (Technical Designer); Elementor – Front-End Developer (WordPress); Freelance – WordPress & Webflow Developer.
+- The Lusha bullets must match on the homepage and the CV.
+- The CV must fit on one page, on screen and printed.
+
+The career history is written out three times and nothing generates
+one from another, so a change to a job lands in all three:
+
+- the Career cards in `index.html` (years only, "2024 — Now")
+- the Experience section of `public/cv.html` (short months, "Sep 2022 – Oct 2023")
+- the `worksFor` roles in the `index.html` JSON-LD (titles, and months
+  where the CV gives them)
+
+The meta description, `og:description` and the signature in
+`src/js/signature.js` are copy too, so the rules apply to them. Check
+the CV fits by printing it to PDF and counting pages, not by eye.
 
 ## Traps
 
@@ -71,3 +93,16 @@ a site whose whole point is how it looks.
 ```bash
 npm run build && npm run format:check
 ```
+
+After any change to `public/cv.html`, print it and count the pages. The
+on-screen sheet does not prove the print fits: `@page` margins shrink
+the printable box. With `npm run preview` running on port 4173:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --print-to-pdf=/tmp/cv.pdf http://localhost:4173/cv.html
+python3 -c "import re; print(len(re.findall(rb'/Type\s*/Page[^s]', open('/tmp/cv.pdf','rb').read())), 'page(s)')"
+```
+
+At 375px the CV sheet scrolls sideways: it is a fixed 210mm sheet inside
+`.desk { overflow-x: auto }`, a page rather than a responsive layout.
+That is how it was built, not a regression from a copy change.

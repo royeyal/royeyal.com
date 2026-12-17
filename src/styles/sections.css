@@ -197,12 +197,6 @@
   text-shadow: 0 0.125rem 1.5rem rgba(0, 0, 0, 0.9);
 }
 
-.hero__sub a {
-  color: var(--cyan);
-  text-decoration-color: var(--cyan-dim);
-  text-underline-offset: 0.25rem;
-}
-
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
