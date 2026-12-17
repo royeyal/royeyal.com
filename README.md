@@ -68,8 +68,8 @@ index.html             page markup (all sections)
 vite.config.js         build config (target es2020 — dynamic import)
 src/main.js            entry — css, strands, animations, timeline, sound
 src/main.css           imports the style layers
-src/styles/            fonts / tokens / base / clipboard / sections /
-                       timeline / footer / nav
+src/styles/            fonts / tokens / base / glass / clipboard /
+                       sections / timeline / footer / nav / print
 src/styles/fonts.css   self-hosted @font-face declarations
 public/fonts/         the woff2 files themselves (public/ so the URLs stay
                        stable enough for index.html to preload them)
@@ -98,6 +98,12 @@ build/require-fonts.js Vite plugin — fails the build if a font fonts.css
                        deploys every push to main
 public/                static assets, copied verbatim into dist/ on build
 public/og.png          1200x630 link-preview card (generated — see docs/)
+public/cv.html         the one-page CV, served at /cv. Standalone (inline
+                       CSS, no build step), prints from the browser — there
+                       is no PDF. Its Experience section repeats the Career
+                       cards in index.html; see Content rules in AGENTS.md
+public/accessibility.html, public/privacy.html
+                       standing documents, styled by public/doc.css
 public/404.html        standalone 404 (inline CSS, no JS, no build step)
 public/_headers        security + cache headers, read from dist/ root
 worker/index.js        Cloudflare Worker — serves dist/ via assets binding
@@ -340,7 +346,8 @@ drop one in the markup and the feature stops, usually with no error.
       Silverfort, SatYield are live and linked.
 - [x] **Email** — `hello@royeyal.com` confirmed and used throughout.
 - [x] **Company logos** — Lusha, Wix, Elementor and Roy's own R monogram
-      are inline SVGs (currentColor) in the four `.work-card__logo` slots.
+      are inline SVGs (currentColor) in the five `.work-card__logo` slots
+      (the R appears twice, once per Roy Eyal Studio card).
       Canonical copies of the first three are at
       `public/images/{lusha,wix,elementor}.svg`. The R has **no separate
       file** — it is the 20 subpaths of the letter R cut out of

@@ -62,23 +62,21 @@
          employer names instead, which are the part a recruiter scans for.
 
          NOTE: build/llms-txt.js reads this attribute verbatim for the
-         blockquote at the top of /llms.txt, and the og:description below
-         becomes the line directly under it. That is why this one stops
-         at "AI workflows" instead of finishing the thought — the longer
-         ending repeated og:description's closing clause word for word,
-         two lines apart, in the generated file.
+         blockquote at the top of /llms.txt, and the hero subline
+         (.hero__sub) becomes the paragraph directly under it. So the two
+         must not share a sentence: the subline opens "I design and build
+         marketing websites, from Figma to production", so this one names
+         what holds those sites together instead. An earlier version
+         repeated a clause word for word, two lines apart, in the
+         generated file. og:description is not in llms.txt and can
+         overlap with this freely.
 
-         Alternates that were measured and rejected, kept so the swap is
-         one paste (all fit the budget):
-           160 "Roy Eyal — marketing web developer. Figma-to-code design
-                systems, hand-built marketing sites and AI workflows.
-                Currently at Lusha; previously Wix and Elementor."
-           143 "I build the marketing web: Figma-to-code design systems,
-                hand-coded sites and AI workflows. A decade shipping for
-                Elementor, Wix and now Lusha." -->
+         The alternates that used to be kept here described the code in
+         wording the Content rules in AGENTS.md now rule out, so they were
+         dropped rather than left one paste away from going live. -->
     <meta
       name="description"
-      content="Marketing web developer at Lusha, ex-Wix and Elementor. Figma-to-code design systems, hand-built marketing sites, and AI workflows."
+      content="Marketing web developer at Lusha, ex-Wix and Elementor. Design tokens, reusable components and localized pages for marketing websites."
     />
     <meta name="theme-color" content="#05060a" />
     <!-- Google's default preview size is its own choice; this makes the
@@ -164,7 +162,7 @@
     <meta property="og:title" content="Roy Eyal | Marketing Web Developer" />
     <meta
       property="og:description"
-      content="I close the gap between design and production — design systems that speak both Figma and SCSS, hand-built marketing sites, and AI workflows. Currently at Lusha."
+      content="I close the gap between design and production: design tokens, reusable components and localized pages that keep marketing websites consistent as they grow. Currently at Lusha."
     />
     <meta property="og:image" content="https://royeyal.com/og.png" />
     <meta property="og:image:type" content="image/png" />
@@ -223,8 +221,10 @@
          concurrent jobs. jobTitle above stays a plain string so a naive
          consumer still gets the current role without walking the Roles.
 
-         Keep this in sync with the work cards below. Every value here
-         is already stated in the visible page — schema.org that
+         Keep this in sync with the work cards below and the Experience
+         section of public/cv.html. Every value here is already stated on
+         one of the two: titles and years on this page, the months on the
+         CV, which is the only place the months appear. Schema.org that
          contradicts the rendered copy is a manual-action risk, not a
          ranking trick. The email is likewise already public further
          down (the mailto fallback under the copy button), so this adds
@@ -263,7 +263,7 @@
             },
             "email": "mailto:hello@royeyal.com",
             "jobTitle": "Marketing Web Developer",
-            "description": "Marketing web developer who closes the gap between design and production \u2014 Figma-to-code design systems, hand-built marketing sites, and AI workflows.",
+            "description": "Marketing web developer who designs and builds marketing websites from Figma to production, and the design tokens, components and localized pages that keep them consistent.",
             "hasOccupation": {
               "@type": "Occupation",
               "name": "Marketing Web Developer",
@@ -283,24 +283,37 @@
               },
               {
                 "@type": "OrganizationRole",
-                "roleName": "Technical Designer",
-                "startDate": "2022",
-                "endDate": "2023",
+                "roleName": "WordPress & Webflow Developer",
+                "startDate": "2023-11",
+                "endDate": "2024-11",
+                "worksFor": {
+                  "@type": "Organization",
+                  "name": "Roy Eyal Studio"
+                }
+              },
+              {
+                "@type": "OrganizationRole",
+                "roleName": "Design Engineer (Technical Designer)",
+                "startDate": "2022-09",
+                "endDate": "2023-10",
                 "worksFor": { "@type": "Organization", "name": "Wix" }
               },
               {
                 "@type": "OrganizationRole",
-                "roleName": "WordPress Developer & Elementor Expert",
-                "startDate": "2020",
-                "endDate": "2022",
+                "roleName": "Front-End Developer (WordPress)",
+                "startDate": "2020-02",
+                "endDate": "2022-08",
                 "worksFor": { "@type": "Organization", "name": "Elementor" }
               },
               {
                 "@type": "OrganizationRole",
-                "roleName": "Freelance Web Developer",
+                "roleName": "WordPress & Webflow Developer",
                 "startDate": "2017",
                 "endDate": "2020",
-                "worksFor": { "@type": "Organization", "name": "Roy Eyal" }
+                "worksFor": {
+                  "@type": "Organization",
+                  "name": "Roy Eyal Studio"
+                }
               }
             ],
             "knowsAbout": [
@@ -367,17 +380,11 @@
         </h1>
 
         <p class="hero__sub" data-hero="sub">
-          Design systems that speak both Figma and SCSS. Marketing sites
-          hand-built for speed. AI workflows that turn briefs into shipped
-          pages. Currently engineering the marketing web at
-          <a
-            href="https://www.lusha.com"
-            target="_blank"
-            rel="noreferrer"
-            data-cuelume-tap="tap"
-            data-cuelume-theme="press"
-            >Lusha</a
-          >.
+          I design and build marketing websites, from Figma to production. I
+          also build the parts that keep a site consistent as it grows: design
+          tokens, reusable components and pages in more than one language. I
+          work closely with designers and marketers, and use AI tools where they
+          save time. Marketing Web Developer at Lusha.
         </p>
 
         <div class="hero__actions" data-hero="actions">
@@ -544,9 +551,9 @@
                         <div class="step-timeline__content">
                           <h3 class="step-timeline__content-h">Code</h3>
                           <p class="step-timeline__p">
-                            HTML, PHP, SCSS and JavaScript written by hand — no
-                            page builders. Reusable UI that survives contact
-                            with a real team and a real release schedule.
+                            HTML, PHP, SCSS and JavaScript. Reusable components
+                            that match the design and hold up when a whole team
+                            edits them.
                           </p>
                         </div>
                       </li>
@@ -588,9 +595,9 @@
                         <div class="step-timeline__content">
                           <h3 class="step-timeline__content-h">Automation</h3>
                           <p class="step-timeline__p">
-                            Claude Code skills and CI/CD pipelines that take a
-                            page from keyword to production in minutes, and
-                            convert a Figma page into editable WordPress.
+                            Claude Code skills and CI/CD pipelines that handle
+                            the repetitive parts of building pages, so the time
+                            goes into design and review.
                           </p>
                         </div>
                       </li>
@@ -704,7 +711,7 @@
               <header class="work-card__head">
                 <!-- aria-hidden on every work-card logo: the company name
                      is already the visible heading beside it, so exposing
-                     the mark would announce it twice. Applies to all four
+                     the mark would announce it twice. Applies to all five
                      cards; not repeated on the rest. -->
                 <div
                   class="work-card__logo"
@@ -737,38 +744,75 @@
                 <p class="work-card__role">Marketing Web Developer</p>
                 <p class="work-card__years mono">2024 — Now</p>
               </header>
+              <!-- These five bullets must match the Lusha entry in
+                   public/cv.html word for word (Content rules, AGENTS.md).
+                   Change one, change both. -->
               <ul class="work-card__points">
                 <li>
-                  <strong>Production code.</strong> Hand-coded, high-performing
-                  marketing pages in HTML, PHP, SCSS and JavaScript — no page
-                  builders.
+                  <strong>Figma to production.</strong> Built a design-token
+                  system that links Figma variables to SCSS, with the same
+                  components in design and code.
                 </li>
                 <li>
-                  <strong>AI automation.</strong> Engineered a suite of Claude
-                  Code skills that automated the performance-marketing pipeline
-                  — keyword to production-ready landing page in minutes, not
-                  hours.
+                  <strong>AI on top of the system.</strong> Created Claude Code
+                  skills that turn Figma pages into editable WordPress pages
+                  (ACF Pro), built on those tokens and components.
                 </li>
                 <li>
-                  <strong>Figma to production.</strong> Built a token-based
-                  design system where every Figma variable maps to a live design
-                  token on the site — mirrored components, no drift. Plus a
-                  skill that converts a full Figma page into an editable
-                  WordPress marketing page (ACF Pro).
+                  <strong>Localization.</strong> Built the localized versions of
+                  lusha.com in WordPress, with AI-drafted translations that
+                  people review before publishing.
                 </li>
                 <li>
-                  <strong>Self-serve at scale.</strong> Created a reusable
-                  Webflow component toolkit for PMMs and designers, and maintain
-                  the WordPress codebase through a GitHub workflow with CI/CD
-                  across teams.
+                  <strong>Product updates hub.</strong> Built lusha.com's
+                  product updates hub with the product marketing team.
+                </li>
+                <li>
+                  <strong>Webflow toolkit.</strong> Built a Webflow component
+                  system that let marketers and designers create on-brand pages
+                  on their own.
                 </li>
               </ul>
               <ul class="chips chips--small">
                 <li class="chip">PHP</li>
                 <li class="chip">SCSS</li>
-                <li class="chip">Claude Code</li>
+                <li class="chip">Figma</li>
                 <li class="chip">Webflow</li>
-                <li class="chip">CI/CD</li>
+                <li class="chip">Claude Code</li>
+              </ul>
+            </li>
+
+            <li class="work-card" data-reveal>
+              <header class="work-card__head">
+                <div
+                  class="work-card__logo"
+                  data-brand="royeyal"
+                  aria-hidden="true"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 68.9 94.7"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M3.801 94.7v-7.5h-3.801v-16.699h8.801h8.898v16.699h-8.898h-1.701v4.1h2.701v1.099h-3.801v-5.199h-1.199v6.4h5v1.1zM18.699 94.7v-0.1h-8.799v-1.099h8.799v0.099h5v-9.099h1.102v10.199zM47.801 94.7v-7.5h-3.701v-16.699h8.8h8.799v16.699h-8.799h-1.599v4.1h2.699h8.801h2.699v-6.799h1.1v7.898h-3.799h-8.801h-3.801v-5.199h-1.299v6.4h5v1.1zM62.801 94.7v-0.1h-8.801v-1.099h8.801v0.099h5v-9.099h1.099v10.199zM9.9 92.399v-1.099h8.799h2.701v-6.799h1.1v7.898h-3.801zM21.4 83.501v-16.602h1.1v16.602zM23.699 83.501v-16.602h1.102v16.602zM65.5 83.501v-16.602h1.1v16.602zM67.801 83.501v-16.602h1.099v16.602zM0 69.501v-16.602h8.801h8.898v16.602h-8.898zM44.1 69.501v-10.102h-7.799h-8.801v0.102h-2.699v6.398h-1.102v-7.5h3.801v-0.099h8.801h7.799v-1.2h-7.799h-8.801h-5v8.799h-1.1v-9.898h6.1h8.801h7.799v-3.102h8.8h3.7v-14.5h6.099v1.102h-5v13.398h1.301v-12.199h3.801h5v-9.1h1.099v10.2h-6.099h-2.801v11.099h1.699v16.602h-8.799zM65.5 65.8v-6.401h-2.699v-1.099h3.799v7.5zM67.801 65.8v-8.7h-5v-1.099h6.099v9.799zM0 51.899v-16.599h8.801h8.898h3.701v-14.5h6.1v-0.1h8.801h7.799v-3.1h8.8h3.799v-11.099h-2.699v-1.102h3.801v12.201h1.199v-13.4h-5v-1.1h6v14.5h1.699v16.7h-8.799h-8.8v-10.2h-7.799h-8.801v0.1h-2.699v11.1h1.699h8.801h8.799h8.8v16.599h-8.8h-8.799h-8.801h-8.801h-8.898zM62.801 39.501v-1.102h2.699v-6.799h1.1v7.901zM22.5 35.3h1.199v-12.2h3.801v-0.099h8.801h7.799v-1.201h-7.799h-8.801v0.099h-5zM0 34.3v-16.7h8.801h8.898v16.7h-8.898zM65.5 30.501v-6.401h-2.699v-1.099h3.799v7.5zM67.801 30.501v-8.701h-5v-1.1h6.099v9.801zM0 16.6v-16.599h8.801h8.898h8.801h8.801h8.799h8.8v16.599h-8.8h-8.799h-8.801h-8.801h-8.898z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="work-card__company">Roy Eyal Studio</h3>
+                <p class="work-card__role">WordPress &amp; Webflow Developer</p>
+                <p class="work-card__years mono">2023 — 2024</p>
+              </header>
+              <ul class="work-card__points">
+                <li>
+                  Built marketing websites for tech companies, from Figma to
+                  launch, in Webflow and WordPress.
+                </li>
+              </ul>
+              <ul class="chips chips--small">
+                <li class="chip">Webflow</li>
+                <li class="chip">WordPress</li>
+                <li class="chip">Figma</li>
               </ul>
             </li>
 
@@ -790,20 +834,17 @@
                   </svg>
                 </div>
                 <h3 class="work-card__company">Wix</h3>
-                <p class="work-card__role">Technical Designer</p>
+                <p class="work-card__role">
+                  Design Engineer (Technical Designer)
+                </p>
                 <p class="work-card__years mono">2022 — 2023</p>
               </header>
               <ul class="work-card__points">
                 <li>
-                  <strong>Wix Studio rebrand.</strong> Played a key role in the
-                  rebrand, developing optimized, SEO-friendly landing pages with
-                  CSS3, modern JavaScript (ES6+) and Velo.
+                  Built landing pages for the Wix Studio rebrand with Velo
+                  (JavaScript) and CSS.
                 </li>
-                <li>
-                  <strong>Community references.</strong> Authored CSS guides for
-                  Wix's developer community that became go-to references for
-                  accessible, well-structured styling.
-                </li>
+                <li>Wrote CSS guides for Wix's developer community.</li>
               </ul>
               <!-- The only chip on the page that is a link, and the only
                    one that needs to look like one. Every .chip already
@@ -849,32 +890,18 @@
                   </svg>
                 </div>
                 <h3 class="work-card__company">Elementor</h3>
-                <p class="work-card__role">
-                  WordPress Developer &amp; Elementor Expert
-                </p>
+                <p class="work-card__role">Front-End Developer (WordPress)</p>
                 <p class="work-card__years mono">2020 — 2022</p>
               </header>
               <ul class="work-card__points">
                 <li>
-                  <strong>Rebranding.</strong> Spearheaded the rebranding of
-                  Elementor — SEO-optimized, high-conversion landing pages in
-                  CSS3, PHP and JavaScript.
+                  Built landing pages for Elementor's rebrand in WordPress, with
+                  custom CSS, PHP and JavaScript.
                 </li>
+                <li>Co-built the Elementor design system.</li>
                 <li>
-                  <strong>Design system.</strong> Co-architected the Elementor
-                  design system: scalable technical frameworks for brand
-                  consistency across platforms.
-                </li>
-                <li>
-                  <strong>Community &amp; live shows.</strong> Hosted 10+
-                  webinars, in-person meetups and YouTube live shows — lifting
-                  engagement metrics and company KPIs.
-                </li>
-                <li>
-                  <strong>Content &amp; CRO.</strong> Published well-received
-                  blog posts and “Site of the Month” features, and ran A/B tests
-                  through Google Tag Manager to fine-tune conversion and UX
-                  across touchpoints.
+                  Hosted webinars, live shows and meetups, and wrote tutorials
+                  for the Elementor blog.
                 </li>
               </ul>
               <ul class="chips chips--small">
@@ -902,27 +929,16 @@
                     />
                   </svg>
                 </div>
-                <h3 class="work-card__company">Roy Eyal</h3>
-                <p class="work-card__role">Freelance Web Developer</p>
+                <h3 class="work-card__company">Roy Eyal Studio</h3>
+                <p class="work-card__role">WordPress &amp; Webflow Developer</p>
                 <p class="work-card__years mono">2017 — 2020</p>
               </header>
               <ul class="work-card__points">
                 <li>
-                  <strong>Agency partnerships.</strong> Partnered with leading
-                  design studios to build pixel-perfect sites, e-commerce stores
-                  and landing pages straight from Figma — in WordPress,
+                  Built sites from Figma for design studios, in WordPress,
                   Elementor and Webflow.
                 </li>
-                <li>
-                  <strong>UX, SEO and speed together.</strong> Every build
-                  shipped accessible, search-ready and fast, without trading one
-                  of the three for the other two.
-                </li>
-                <li>
-                  <strong>Clients who kept building.</strong> Taught clients to
-                  run their own CMS to its full depth, so the sites kept
-                  improving long after launch.
-                </li>
+                <li>Taught clients to run their own CMS after launch.</li>
               </ul>
               <ul class="chips chips--small">
                 <li class="chip">WordPress</li>
@@ -1120,8 +1136,8 @@
       <div data-bottom-nav-inner class="bottom-nav__inner">
         <div data-bottom-nav-bar class="bottom-nav__bar">
           <!-- The R monogram: the same 20 subpaths cut from
-               public/images/royeyal-logo.svg that the fourth work card
-               and favicon.svg use, so all three can never drift. -->
+               public/images/royeyal-logo.svg that the two Roy Eyal Studio
+               work cards and favicon.svg use, so they can never drift. -->
           <a href="#top" class="bottom-nav__logo" aria-label="Back to top">
             <svg
               xmlns="http://www.w3.org/2000/svg"
