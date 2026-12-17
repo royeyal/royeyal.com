@@ -43,6 +43,9 @@ Everything else on the page is written where you see it.
 - Describe Lusha work only by what's publicly visible. No internal systems, tools, processes or security details.
 - Don't describe code as hand-written, and don't say "no page builders".
 - Job titles: Lusha – Marketing Web Developer; Wix – Design Engineer (Technical Designer); Elementor – Front-End Developer (WordPress); Freelance – WordPress & Webflow Developer.
+  Both freelance roles keep that title, including 2017–20, which used
+  only WordPress and Elementor (no Figma, no Webflow). Roy decided this
+  on 2026-12-17, so don't flag the mismatch or "fix" the title.
 - The Lusha bullets must match on the homepage and the CV.
 - The CV must fit on one page, on screen and printed.
 

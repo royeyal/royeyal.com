@@ -225,6 +225,11 @@ download Satoshi from the live site, `npm ci`, `format:check`, build,
 the same token as `.env`, so rotate both together. Re-run it by hand
 from the Actions tab.
 
+A green run is not instantly live everywhere. On 2026-12-17 the edge
+kept serving the old `index.html`, `cv.html` and `llms.txt` for about a
+minute after the run finished. Wait a minute before checking the live
+site, and only call a deploy broken if it is still stale after that.
+
 Downloading the font from the site it is deployed to is only safe
 because the build refuses to ship without it: if the download fails, or
 returns a challenge page instead of a font, `build/require-fonts.js`
