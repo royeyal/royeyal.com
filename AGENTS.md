@@ -101,25 +101,16 @@ the CV fits by printing it to PDF and counting pages, not by eye.
 
 `npm run build` is the test suite. All four plugins assert and fail the
 build rather than shipping a damaged page, so a green build genuinely
-means something. Then check the rendered result in the browser — this is
-a site whose whole point is how it looks.
+means something.
 
 ```bash
 npm run build && npm run format:check
 ```
 
-After any change to `public/cv.html`, print it and count the pages. The
-on-screen sheet does not prove the print fits: `@page` margins shrink
-the printable box. With `npm run preview` running on port 4173:
-
-```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --print-to-pdf=/tmp/cv.pdf http://localhost:4173/cv.html
-python3 -c "import re; print(len(re.findall(rb'/Type\s*/Page[^s]', open('/tmp/cv.pdf','rb').read())), 'page(s)')"
-```
-
-At 375px the CV sheet scrolls sideways: it is a fixed 210mm sheet inside
-`.desk { overflow-x: auto }`, a page rather than a responsive layout.
-That is how it was built, not a regression from a copy change.
+Then look at the result: this is a site whose whole point is how it
+looks. The `verify` skill (`.claude/skills/verify/`) has the steps,
+including printing the CV to PDF and counting its pages, which is the
+only proof it fits.
 
 ## Guardrails Claude Code enforces
 
