@@ -1,0 +1,54 @@
+# Format-check every push, on every branch.
+#
+# The same check as `npm run format:check` locally. This repo has no
+# ESLint or Stylelint, so Prettier is the whole lint step. It passes on a
+# clean tree, so a red run means the push introduced the problem: run
+# `npm run format`, then read the diff before committing.
+#
+# WHY A SECOND WORKFLOW
+# deploy.yml already runs format:check before it builds and deploys, but
+# only for pushes to main. This one also covers other branches and
+# Renovate's renovate/* branches, whose pull requests then show a red or
+# green check before anyone merges them. On main it duplicates
+# deploy.yml's step; that is cheap and keeps one `lint` check on every
+# commit, the same as the-identity-underground.
+#
+# CHECKS ONLY: NO BUILD, NO DEPLOY
+# The build needs Satoshi, which deploy.yml downloads from the live site,
+# and deploying is deploy.yml's job alone. This workflow needs no
+# secrets and touches nothing outside the runner. Like deploy.yml, never
+# add actions/upload-artifact: this repo is public, and so are its
+# artifacts.
+
+name: Lint
+
+on:
+  push:
+  workflow_dispatch:
+
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          # Matches deploy.yml and Roy's machine. package.json's
+          # allowScripts needs the npm that ships with a current Node.
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Format check (Prettier)
+        run: npm run format:check

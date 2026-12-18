@@ -96,6 +96,8 @@ build/require-fonts.js Vite plugin — fails the build if a font fonts.css
                        references is missing or not a WOFF2
 .github/workflows/deploy.yml
                        deploys every push to main
+.github/workflows/lint.yml
+                       format:check on every push to any branch; no deploy
 public/                static assets, copied verbatim into dist/ on build
 public/og.png          1200x630 link-preview card (generated — see docs/)
 public/cv.html         the one-page CV, served at /cv. Standalone (inline
@@ -224,6 +226,10 @@ download Satoshi from the live site, `npm ci`, `format:check`, build,
 `CLOUDFLARE_API_TOKEN` (Settings → Secrets and variables → Actions) —
 the same token as `.env`, so rotate both together. Re-run it by hand
 from the Actions tab.
+
+`.github/workflows/lint.yml` runs the same `format:check` on every push
+to every branch, so other branches and Renovate's pull requests get a
+check too. It needs no secrets and never builds or deploys.
 
 A green run is not instantly live everywhere. On 2026-12-17 the edge
 kept serving the old `index.html`, `cv.html` and `llms.txt` for about a

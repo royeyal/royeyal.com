@@ -16,6 +16,8 @@ beside them is a one-off script, not part of the build.
 
 **Pushing to `main` deploys.** `.github/workflows/deploy.yml` builds and
 ships every push, so a push is a release, not a backup.
+`.github/workflows/lint.yml` runs `format:check` on every push to every
+branch, Renovate's included, and never builds or deploys.
 
 The code carries long comments explaining _why_ — the font weight range,
 why the email copies instead of opening a mail client, why the project
