@@ -16,11 +16,13 @@ beside them is a one-off script, not part of the build.
 
 **Pushing to `main` deploys.** `.github/workflows/deploy.yml` builds and
 ships every push, so a push is a release, not a backup.
-`.github/workflows/lint.yml` runs `format:check` on every push to every
-branch, Renovate's included, and never builds or deploys.
+`.github/workflows/lint.yml` runs `format:check` and `npm run build` on
+every push to every branch, Renovate's included, and never deploys.
+Renovate automerges non-major updates once that check passes.
 
 **`main` has a ruleset, "Require lint on main"** (added 2026-12-18): a
-pull request can't merge until the `lint` check passes. Repo admins
+pull request can't merge until the `lint` check passes. That check is
+the job id in `lint.yml`, so never rename the job. Repo admins
 bypass it, so Roy's direct pushes, and an agent pushing as Roy, still
 work. Allow auto-merge is on, so "Enable auto-merge" on a pull request
 merges it once `lint` passes. Change the rule in Settings → Rules →
@@ -118,3 +120,20 @@ python3 -c "import re; print(len(re.findall(rb'/Type\s*/Page[^s]', open('/tmp/cv
 At 375px the CV sheet scrolls sideways: it is a fixed 210mm sheet inside
 `.desk { overflow-x: auto }`, a page rather than a responsive layout.
 That is how it was built, not a regression from a copy change.
+
+## Guardrails Claude Code enforces
+
+The rules above that must never break are also set up as config, so
+they hold even when this file is lost to a long context:
+
+- **A Stop hook runs the checks above** (`.claude/hooks/on-stop.sh`):
+  build and format check on any dirty tree, plus the one-page print
+  whenever `public/cv.html` changed. A failure sends Claude back to fix
+  it; after three failed tries it lets Claude stop and report.
+- **Deny rules in `.claude/settings.json`** block reading `.env`, git
+  commands that throw away uncommitted work or rewrite pushed history,
+  merging pull requests, and editing the hook or that settings file.
+  Change them by hand.
+- **Pushes and deploys always ask first.** That `ask` list lives in
+  Roy's own `.claude/settings.local.json`, not the repo: in a cloud
+  session a prompt nobody answers stalls the run.

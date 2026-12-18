@@ -1,24 +1,39 @@
-# Format-check every push, on every branch.
+# Format-check and build every push, on every branch.
 #
-# The same check as `npm run format:check` locally. This repo has no
-# ESLint or Stylelint, so Prettier is the whole lint step. It passes on a
-# clean tree, so a red run means the push introduced the problem: run
-# `npm run format`, then read the diff before committing.
+# The same two commands as AGENTS.md → "Before you say it works":
+#   npm run format:check  Prettier. This repo has no ESLint or Stylelint.
+#   npm run build         the repo's test suite: all four build plugins
+#                         assert and fail the build rather than ship a
+#                         damaged page, so a green build means something.
+# Both pass on a clean tree, so a red run means the push introduced the
+# problem.
 #
 # WHY A SECOND WORKFLOW
-# deploy.yml already runs format:check before it builds and deploys, but
-# only for pushes to main. This one also covers other branches and
-# Renovate's renovate/* branches, whose pull requests then show a red or
-# green check before anyone merges them. On main it duplicates
-# deploy.yml's step; that is cheap and keeps one `lint` check on every
-# commit, the same as the-identity-underground.
+# deploy.yml runs the same two steps before it deploys, but only for
+# pushes to main, by which point a broken commit is already on main.
+# This one also covers other branches and Renovate's renovate/*
+# branches. Renovate automerges non-major updates
+# (royeyal/renovate-config:automerge) and the main ruleset ("Require
+# lint on main") requires this job, so an update that breaks the build
+# stays on its branch instead of landing on main. On main it duplicates
+# deploy.yml's steps; that is cheap and keeps one `lint` check on every
+# commit.
 #
-# CHECKS ONLY: NO BUILD, NO DEPLOY
-# The build needs Satoshi, which deploy.yml downloads from the live site,
-# and deploying is deploy.yml's job alone. This workflow needs no
-# secrets and touches nothing outside the runner. Like deploy.yml, never
-# add actions/upload-artifact: this repo is public, and so are its
-# artifacts.
+# KEEP THE JOB ID `lint`
+# The ruleset requires a check named "lint", which is this job's id.
+# Renaming the job would leave the ruleset waiting for a check that never
+# comes, and block every pull request.
+#
+# SATOSHI
+# The build fails without the gitignored font (build/require-fonts.js),
+# so this downloads it from the live site exactly as deploy.yml does; see
+# deploy.yml for why that is safe and licence-compliant.
+#
+# CHECKS ONLY: NO DEPLOY
+# Deploying is deploy.yml's job alone. This workflow needs no secrets
+# and touches nothing outside the runner. NEVER add
+# actions/upload-artifact: this repo is public, and so are its artifacts,
+# so uploading dist/ would redistribute Satoshi.
 
 name: Lint
 
@@ -52,3 +67,12 @@ jobs:
 
       - name: Format check (Prettier)
         run: npm run format:check
+
+      - name: Fetch Satoshi from the live site
+        run: |
+          curl -fsSL --retry 3 --retry-delay 5 \
+            -o public/fonts/Satoshi-Variable.woff2 \
+            https://royeyal.com/fonts/Satoshi-Variable.woff2
+
+      - name: Build (the test suite)
+        run: npm run build
