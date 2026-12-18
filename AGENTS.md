@@ -19,6 +19,13 @@ ships every push, so a push is a release, not a backup.
 `.github/workflows/lint.yml` runs `format:check` on every push to every
 branch, Renovate's included, and never builds or deploys.
 
+**`main` has a ruleset, "Require lint on main"** (added 2026-12-18): a
+pull request can't merge until the `lint` check passes. Repo admins
+bypass it, so Roy's direct pushes, and an agent pushing as Roy, still
+work. Allow auto-merge is on, so "Enable auto-merge" on a pull request
+merges it once `lint` passes. Change the rule in Settings → Rules →
+Rulesets, not in this repo.
+
 The code carries long comments explaining _why_ — the font weight range,
 why the email copies instead of opening a mail client, why the project
 screenshots dim with opacity rather than `brightness()`. That prose is
