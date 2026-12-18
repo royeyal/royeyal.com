@@ -8,3 +8,8 @@ public/cv.html
 # Generated, or not ours.
 dist/
 public/fonts/
+
+# Claude Code worktrees: separate checkouts of this repo, each with its
+# own public/cv.html. Git ignores them through .git/info/exclude, which
+# Prettier does not read, so without this line format:check scans them.
+.claude/worktrees/
